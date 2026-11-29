@@ -40,17 +40,17 @@ class OpenTerminalClient:
         self.server = f"http://{host}:{port}"
         self.api = {
             "CWD": __request__.app.url_path_for(
-                "proxy_terminal",
+                "proxy_machine",
                 server_id=terminal_id,
                 path="files/cwd",
             ).make_absolute_url(base_url=self.server),
             "UPLOAD": __request__.app.url_path_for(
-                "proxy_terminal",
+                "proxy_machine",
                 server_id=terminal_id,
                 path="files/upload",
             ).make_absolute_url(base_url=self.server),
             "VIEW": __request__.app.url_path_for(
-                "proxy_terminal",
+                "proxy_machine",
                 server_id=terminal_id,
                 path="files/view",
             ).make_absolute_url(base_url=self.server),
