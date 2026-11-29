@@ -26,10 +26,10 @@ class OpenTerminalClient:
         if chat_id is not None:
             self.http.headers.update({"X-Session-Id": chat_id})
 
-        # Extract terminal ID
-        terminal_id = __metadata__.get("terminal_id", None)
-        if terminal_id is None:
-            raise OpenTerminalException("No terminal set for this chat")
+        # Extract machine ID
+        machine_id = __metadata__.get("machine_id", None)
+        if machine_id is None:
+            raise OpenTerminalException("No machine set for this chat")
 
         # Extract internal server
         host, port = __request__.scope.get("server", None) or (None, None)
@@ -40,18 +40,18 @@ class OpenTerminalClient:
         self.server = f"http://{host}:{port}"
         self.api = {
             "CWD": __request__.app.url_path_for(
-                "proxy_terminal",
-                server_id=terminal_id,
+                "proxy_machine",
+                server_id=machine_id,
                 path="files/cwd",
             ).make_absolute_url(base_url=self.server),
             "UPLOAD": __request__.app.url_path_for(
-                "proxy_terminal",
-                server_id=terminal_id,
+                "proxy_machine",
+                server_id=machine_id,
                 path="files/upload",
             ).make_absolute_url(base_url=self.server),
             "VIEW": __request__.app.url_path_for(
-                "proxy_terminal",
-                server_id=terminal_id,
+                "proxy_machine",
+                server_id=machine_id,
                 path="files/view",
             ).make_absolute_url(base_url=self.server),
         }
