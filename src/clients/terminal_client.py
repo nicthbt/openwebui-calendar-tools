@@ -16,6 +16,16 @@ class OpenTerminalClient:
         self.http = requests.Session()
         self.http.cookies.update(__request__.cookies)
 
+        # Forward origin
+        origin = __request__.headers.get("Origin", None)
+        if origin is not None:
+            self.http.headers.update(
+                {
+                    "Origin": origin,
+                    "Sec-Fetch-Site": "same-origin",
+                }
+            )
+
         # Forward auth header
         authorization = __request__.headers.get("Authorization", None)
         if authorization is not None:

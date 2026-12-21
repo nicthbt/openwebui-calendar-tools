@@ -4,7 +4,7 @@ author: Nicolas THIBAUT
 git_url: https://github.com/nicthbt/openwebui-calendar-tools
 description: Search on calendar for information and manage specific event content.
 license: AGPL-3.0-only
-version: 1.4.5
+version: 1.4.6
 required_open_webui_version: 0.13.5
 requirements: caldav
 """
@@ -275,6 +275,16 @@ class OpenTerminalClient:
     def __init__(self, __request__, __metadata__):
         self.http = requests.Session()
         self.http.cookies.update(__request__.cookies)
+
+        # Forward origin
+        origin = __request__.headers.get("Origin", None)
+        if origin is not None:
+            self.http.headers.update(
+                {
+                    "Origin": origin,
+                    "Sec-Fetch-Site": "same-origin",
+                }
+            )
 
         # Forward auth header
         authorization = __request__.headers.get("Authorization", None)
@@ -1171,7 +1181,7 @@ class Tools:
     ) -> str:
         """
         Fetch specific events from calendar and attach them to the conversation.
-        Best for downloading events as ICS format and processing them as input for other tools.
+        Best for downloading events as ICS files and processing them as input for other tools.
 
         :param events: A list of CalDAV path for events to fetch
         :return: JSON with results containing file ID or filesystem path, filename, size in bytes and content type for each event

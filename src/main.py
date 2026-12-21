@@ -4,7 +4,7 @@ author: Nicolas THIBAUT
 git_url: https://github.com/nicthbt/openwebui-calendar-tools
 description: Search on calendar for information and manage specific event content.
 license: AGPL-3.0-only
-version: 1.4.5
+version: 1.4.6
 required_open_webui_version: 0.13.5
 requirements: caldav
 """
@@ -410,7 +410,7 @@ class Tools:
     ) -> str:
         """
         Fetch specific events from calendar and attach them to the conversation.
-        Best for downloading events as ICS format and processing them as input for other tools.
+        Best for downloading events as ICS files and processing them as input for other tools.
 
         :param events: A list of CalDAV path for events to fetch
         :return: JSON with results containing file ID or filesystem path, filename, size in bytes and content type for each event
